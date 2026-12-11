@@ -1,8 +1,8 @@
 use TicketDB
 
 select t.Title as [Тема], c.FullName as [Контакт], t.TicketStatus as [Статус]
-from dbo.Ticket t
-left join dbo.Contact c on c.ContactCode = t.ContactCode
+from Ticket t
+left join Contact c on c.ContactCode = t.ContactCode
 order by t.CreatedDate
 
 select YEAR(CreatedDate) as [Рік], COUNT(TicketCode) as [К-ть звернень]
@@ -16,8 +16,8 @@ where TicketStatus = 'Closed'
 order by CreatedDate desc
 
 select c.FullName as [ПІБ], cp.CounterpartyName as [Контрагент], COUNT(t.TicketCode) as [К-ть звернень]
-from dbo.Contact c
-join dbo.Counterparty cp on cp.CounterpartyCode = c.CounterpartyCode
-join dbo.Ticket t on t.ContactCode = c.ContactCode
+from Contact c
+join Counterparty cp on cp.CounterpartyCode = c.CounterpartyCode
+join Ticket t on t.ContactCode = c.ContactCode
 group by c.ContactCode, c.FullName, cp.CounterpartyName
 order by [К-ть звернень] desc

@@ -1,21 +1,21 @@
 USE TicketDB;
 GO
 
-DELETE FROM dbo.TicketComment;
-DELETE FROM dbo.Ticket;
-DELETE FROM dbo.Contact;
-DELETE FROM dbo.Counterparty;
-DELETE FROM dbo.Category;
-DELETE FROM dbo.Employee;
+DELETE FROM TicketComment;
+DELETE FROM Ticket;
+DELETE FROM Contact;
+DELETE FROM Counterparty;
+DELETE FROM Category;
+DELETE FROM Employee;
 GO
 
-INSERT INTO dbo.Counterparty (CounterpartyCode, CounterpartyName, EDRPOU, Address) VALUES
+INSERT INTO Counterparty (CounterpartyCode, CounterpartyName, EDRPOU, Address) VALUES
 	('CTP0000001', 'TOV Agro Trade', '31245678', 'Kyiv, Khreshchatyk 10'),
 	('CTP0000002', 'PrAT Lviv Steel', '20456712', 'Lviv, Svobody Ave 5'),
 	('CTP0000003', 'FOP Bondar M.', '3012456789', NULL),
 	('CTP0000004', 'TOV Dnipro Logistics', '41236589', 'Dnipro, Yavornytskoho 50');
 
-INSERT INTO dbo.Contact (ContactCode, CounterpartyCode, FullName, Position, Email, PhoneNumber) VALUES
+INSERT INTO Contact (ContactCode, CounterpartyCode, FullName, Position, Email, PhoneNumber) VALUES
 	('CON0000001', 'CTP0000001', 'Olena Kovalenko', 'Accountant', 'o.kovalenko@agrotrade.ua', '+380501112233'),
 	('CON0000002', 'CTP0000001', 'Ivan Melnyk', 'IT Manager', 'i.melnyk@agrotrade.ua', '+380933334455'),
 	('CON0000003', 'CTP0000002', 'Andriy Shevchenko', 'Director', 'a.shevchenko@lvivsteel.ua', '+380672223344'),
@@ -25,21 +25,21 @@ INSERT INTO dbo.Contact (ContactCode, CounterpartyCode, FullName, Position, Emai
 	('CON0000007', 'CTP0000004', 'Iryna Savchenko', 'Logistics Manager', NULL, '+380976667788'),
 	('CON0000008', 'CTP0000004', 'Dmytro Oliynyk', 'Chief Engineer', 'd.oliynyk@dnlog.ua', '+380631112233');
 
-INSERT INTO dbo.Category (CategoryCode, CategoryName) VALUES
+INSERT INTO Category (CategoryCode, CategoryName) VALUES
 	('CAT0000001', 'Hardware'),
 	('CAT0000002', 'Software'),
 	('CAT0000003', 'Network'),
 	('CAT0000004', 'Billing'),
 	('CAT0000005', 'Account Access');
 
-INSERT INTO dbo.Employee (EmployeeCode, FullName, Position, Email, PhoneNumber) VALUES
+INSERT INTO Employee (EmployeeCode, FullName, Position, Email, PhoneNumber) VALUES
 	('EMP0000001', 'Petro Hnatyuk', 'Support Engineer', 'p.hnatyuk@support.ua', '+380661234567'),
 	('EMP0000002', 'Natalia Lysenko', 'Senior Engineer', 'n.lysenko@support.ua', '+380671234567'),
 	('EMP0000003', 'Oleh Kravets', 'Network Admin', 'o.kravets@support.ua', NULL),
 	('EMP0000004', 'Yulia Moroz', 'Support Manager', 'y.moroz@support.ua', '+380991234567'),
 	('EMP0000005', 'Roman Ponomarenko', 'Support Engineer', 'r.ponomarenko@support.ua', '+380631234567');
 
-INSERT INTO dbo.Ticket (TicketCode, ContactCode, CategoryCode, EmployeeCode, Priority, Title, TicketText, TicketStatus, CreatedDate, ClosedDate) VALUES
+INSERT INTO Ticket (TicketCode, ContactCode, CategoryCode, EmployeeCode, Priority, Title, TicketText, TicketStatus, CreatedDate, ClosedDate) VALUES
 	('TCK0000001', 'CON0000003', 'CAT0000001', 'EMP0000001', 'Medium', 'Printer not detected', 'Office printer is not visible in the system.', 'Closed', '20230214 10:20', '20230215 12:00'),
 	('TCK0000002', 'CON0000006', 'CAT0000003', 'EMP0000003', 'High', 'VPN disconnects', 'VPN drops every 10 minutes.', 'Closed', '20230403 09:00', '20230405 17:30'),
 	('TCK0000003', 'CON0000001', 'CAT0000004', 'EMP0000004', 'Low', 'Need invoice copy', 'Please send a copy of the March invoice.', 'Closed', '20230522 15:45', '20230522 16:30'),
@@ -69,7 +69,7 @@ INSERT INTO dbo.Ticket (TicketCode, ContactCode, CategoryCode, EmployeeCode, Pri
 	('TCK0000027', 'CON0000005', 'CAT0000005', 'EMP0000001', 'Medium', 'SSO login error', 'Single sign-on returns error 500.', 'Resolved', '20261204 15:10', NULL),
 	('TCK0000028', 'CON0000001', 'CAT0000001', 'EMP0000005', 'Critical', 'Server overheating', 'Main server shuts down due to overheating.', 'In Progress', '20261208 09:20', NULL);
 
-INSERT INTO dbo.TicketComment (TicketCommentCode, TicketCode, EmployeeCode, CreatedDate, CommentText) VALUES
+INSERT INTO TicketComment (TicketCommentCode, TicketCode, EmployeeCode, CreatedDate, CommentText) VALUES
 	('TCM0000001', 'TCK0000001', 'EMP0000001', '20230214 11:00', 'Reinstalled printer driver.'),
 	('TCM0000002', 'TCK0000002', 'EMP0000003', '20230403 10:15', 'Collecting VPN client logs.'),
 	('TCM0000003', 'TCK0000002', 'EMP0000003', '20230405 17:20', 'Changed VPN protocol, connection stable.'),
