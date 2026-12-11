@@ -17,7 +17,7 @@ order by CreatedDate desc
 
 select c.FullName as [ПІБ], cp.CounterpartyName as [Контрагент], COUNT(t.TicketCode) as [К-ть звернень]
 from dbo.Contact c
-left join dbo.Counterparty cp on cp.CounterpartyCode = c.CounterpartyCode
-left join dbo.Ticket t on t.ContactCode = c.ContactCode
+join dbo.Counterparty cp on cp.CounterpartyCode = c.CounterpartyCode
+join dbo.Ticket t on t.ContactCode = c.ContactCode
 group by c.ContactCode, c.FullName, cp.CounterpartyName
 order by [К-ть звернень] desc
